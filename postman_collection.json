@@ -1,0 +1,516 @@
+{
+	"info": {
+		"name": "Music Generation API",
+		"description": "Complete API collection for Music Generation service using MiniMax AI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "music-generation-api"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"health"
+					]
+				},
+				"description": "Check if the API server is running and healthy"
+			},
+			"response": []
+		},
+		{
+			"name": "Music Generation",
+			"item": [
+				{
+					"name": "Generate Music - Basic",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data field\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('status');",
+									"    pm.expect(jsonData.data).to.have.property('audio');",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 60000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(60000);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"prompt\": \"Pop, upbeat, energetic, perfect for a workout playlist\",\n  \"lyrics\": \"[Verse]\\nWalking down the street\\nFeeling good and free\\n[Chorus]\\nEverything feels right\\nOn this perfect day\\nEverything feels right\\nLet's dance away\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/music-generation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"music-generation"
+							]
+						},
+						"description": "Generate music with basic required fields only"
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Music - With Customer ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data field\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"customerId\": \"cus_1234567890\",\n  \"prompt\": \"Jazz, smooth, relaxing background music for a coffee shop\",\n  \"lyrics\": \"[Verse]\\nSipping coffee in the morning\\nSunlight through the window\\n[Chorus]\\nTake it slow\\nEnjoy the moment\\nTake it slow\\nLife is beautiful\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/music-generation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"music-generation"
+							]
+						},
+						"description": "Generate music with explicit customer ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Music - With Audio Settings",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has audio data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('audio');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"customerId\": \"cus_1234567890\",\n  \"prompt\": \"Rock, energetic, driving rhythm with electric guitars\",\n  \"lyrics\": \"[Verse]\\nOn the road again\\nHeading to the show\\n[Chorus]\\nLet's rock and roll\\nAll night long\\nLet's rock and roll\\nUntil the break of dawn\",\n  \"output_format\": \"hex\",\n  \"audio_setting\": {\n    \"sample_rate\": 44100,\n    \"bitrate\": 320000,\n    \"format\": \"mp3\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/music-generation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"music-generation"
+							]
+						},
+						"description": "Generate music with custom audio quality settings"
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Music - Streaming Mode",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"customerId\": \"cus_1234567890\",\n  \"prompt\": \"Electronic, upbeat, dance music with synthesizers\",\n  \"lyrics\": \"[Verse]\\nFeel the beat\\nMove your feet\\n[Chorus]\\nDance all night\\nUnder the lights\\nDance all night\\nEverything's right\",\n  \"stream\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/music-generation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"music-generation"
+							]
+						},
+						"description": "Generate music in streaming mode (Server-Sent Events)"
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Music - Team Member",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 or 401\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 401]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"teammember@example.com\",\n  \"customerId\": \"tus_1234567890\",\n  \"prompt\": \"Ambient, peaceful, meditative music\",\n  \"lyrics\": \"[Verse]\\nBreathing in and out\\nFinding inner peace\\n[Chorus]\\nIn this moment\\nEverything is calm\\nIn this moment\\nI am at home\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/music-generation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"music-generation"
+							]
+						},
+						"description": "Generate music as a team member (customer ID starts with 'tus_')"
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Music - With Subscription Cache",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"subscriptionCache\": {\n    \"customerId\": \"cus_cached_123456\"\n  },\n  \"prompt\": \"Classical, orchestral, epic and cinematic\",\n  \"lyrics\": \"[Verse]\\nA grand adventure begins\\nThrough mountains and seas\\n[Chorus]\\nHeroes rise\\nAgainst the odds\\nHeroes rise\\nFor honor and glory\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/music-generation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"music-generation"
+							]
+						},
+						"description": "Generate music using customer ID from subscription cache"
+					},
+					"response": []
+				}
+			],
+			"description": "Music generation endpoints"
+		},
+		{
+			"name": "Error Cases",
+			"item": [
+				{
+					"name": "Missing Email",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Error message mentions email\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.error.message).to.include('email');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt\": \"Test prompt with enough characters to pass validation\",\n  \"lyrics\": \"Test lyrics with enough characters to pass validation\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/music-generation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"music-generation"
+							]
+						},
+						"description": "Test error handling when email is missing"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Prompt (Too Short)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Error message mentions prompt\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.error.message.toLowerCase()).to.include('prompt');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"prompt\": \"Short\",\n  \"lyrics\": \"This is a valid lyrics string with enough characters to pass the validation requirements for the API endpoint\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/music-generation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"music-generation"
+							]
+						},
+						"description": "Test error handling when prompt is too short (< 10 characters)"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Lyrics (Too Short)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Error message mentions lyrics\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.error.message.toLowerCase()).to.include('lyrics');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"prompt\": \"This is a valid prompt string with enough characters to pass validation\",\n  \"lyrics\": \"Short\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/music-generation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"music-generation"
+							]
+						},
+						"description": "Test error handling when lyrics are too short (< 10 characters)"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Route (404)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"pm.test(\"Error message mentions route\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.error.message.toLowerCase()).to.include('route');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/invalid-route",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"invalid-route"
+							]
+						},
+						"description": "Test 404 error handling for invalid routes"
+					},
+					"response": []
+				}
+			],
+			"description": "Error case testing scenarios"
+		},
+		{
+			"name": "CORS",
+			"item": [
+				{
+					"name": "OPTIONS Preflight",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"CORS headers are present\", function () {",
+									"    pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.exist;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "OPTIONS",
+						"header": [
+							{
+								"key": "Origin",
+								"value": "http://localhost:3000"
+							},
+							{
+								"key": "Access-Control-Request-Method",
+								"value": "POST"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/music-generation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"music-generation"
+							]
+						},
+						"description": "Test CORS preflight request"
+					},
+					"response": []
+				}
+			],
+			"description": "CORS testing endpoints"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
+
